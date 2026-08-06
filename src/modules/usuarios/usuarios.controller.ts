@@ -3,6 +3,7 @@ import { UsuariosService } from './usuarios.service';
 import {  ApiTags } from '@nestjs/swagger';
 import { UsuarioAtual } from 'src/decorators/usuario_atual';
 import { AuthGuard } from 'src/guards/auth_guard';
+import { UsuarioModel } from './usuario.model';
 
 @ApiTags('Usuario')
 @Controller('usuarios')
@@ -13,8 +14,8 @@ export class UsuariosController {
     ){}
 
     @Get("/me")
-    async perfil(@UsuarioAtual('sub') usuarioId: string):Promise<void> {
-        console.log('***** ',usuarioId)
+    async perfil(@UsuarioAtual('sub') usuarioId: string):Promise<UsuarioModel> {
+        return await this.usuarioService.buscarUsuarioPeloId(usuarioId)
     }
 
 }

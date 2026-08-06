@@ -13,12 +13,12 @@ export class AuthController {
         private readonly usuarioService: UsuariosService
     ){}
 
-    @Post()
+    @Post("/logar")
     async logar(@Body() request: UsuarioRequestDto): Promise<AuthResponseDto> {
         return await this.authService.logarUsuario(request)
     }
 
-    @Post()
+    @Post("/registrar")
     @ApiOperation({
         summary: 'Registrar um novo usuário',
         description:'Cria um novo usuario para gerar um perfil'

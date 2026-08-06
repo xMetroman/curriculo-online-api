@@ -35,7 +35,4 @@ export class CandidatoRequestDto {
     @IsNotEmpty({message: "Campo ESTADO CIVIL é obrigatório"})
     @IsEnum(EstadoCivil)
     estadoCivil: EstadoCivil
-
-    @IsNotEmpty()
-    usuarioId: string
 }
