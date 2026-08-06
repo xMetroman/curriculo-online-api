@@ -17,7 +17,6 @@ export class CandidatoController {
     async addCandidato(
         @UsuarioAtual('sub') usuarioId: string,
         @Body() request: CandidatoRequestDto):Promise<void> {
-        console.log("*** ", usuarioId)    
         await this.candidatoService.adicionarDados(usuarioId, request)
     }
 
