@@ -33,10 +33,6 @@ export class UsuariosService {
         await this.usuarioRepository.save(usuario) 
     }
 
-    async listarUsuarios():Promise<UsuarioModel[]> {
-        return await this.usuarioRepository.find()
-    }
-
     async buscarUsuarioPeloId(usuarioId:string): Promise<UsuarioModel> {
         const usuario = await this.usuarioRepository.findOneBy({
             id: usuarioId
@@ -55,15 +51,5 @@ export class UsuariosService {
         return usuario    
     }
 
-    async filtrar(data: {id: string, email: string})
-    :Promise<UsuarioModel | null> {
-        let result
-        if(data.id) 
-            result = await this.usuarioRepository.findOneBy({id:data.id})
-        if(data.email) 
-            result = await this.usuarioRepository.findOneBy({email:data.email})
-        return result
-    }
 
-    async ativarOuDesativarUsuario(usuarioId:string):Promise<void> {}
 }

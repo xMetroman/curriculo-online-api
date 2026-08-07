@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { databaseOptions } from './config/datasource';
 import { UsuariosModule } from './modules/usuarios/usuarios.module';
 import { CandidatoModule } from './modules/candidato/candidato.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
    imports: [
@@ -18,7 +19,8 @@ import { CandidatoModule } from './modules/candidato/candidato.module';
       useFactory: () => databaseOptions()
     }),
     UsuariosModule,
-    CandidatoModule
+    CandidatoModule,
+    AuthModule
   ],
   controllers: [AppController],
   providers: [AppService],
